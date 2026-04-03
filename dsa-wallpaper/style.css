@@ -1,0 +1,789 @@
+/* ==========================================
+   DSA GRIND TRACKER - Premium Glass Design
+   Optimized for 2K @ 150% scaling
+   ========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Glass Effect Variables */
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-glow: rgba(255, 255, 255, 0.15);
+    --glass-blur: 24px;
+    
+    /* Text Colors */
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.75);
+    --text-muted: rgba(255, 255, 255, 0.5);
+    
+    /* Accent Colors */
+    --accent-green: #4ade80;
+    --accent-green-dim: rgba(74, 222, 128, 0.3);
+    --accent-blue: #60a5fa;
+    --accent-orange: #fb923c;
+    --accent-purple: #c084fc;
+    --accent-red: #f87171;
+    
+    /* Difficulty Colors */
+    --easy: #4ade80;
+    --medium: #fbbf24;
+    --hard: #f87171;
+    
+    /* Contribution Levels - Unified Green */
+    --contrib-0: rgba(255, 255, 255, 0.1);
+    --contrib-1: rgba(74, 222, 128, 0.35);
+    --contrib-2: rgba(74, 222, 128, 0.55);
+    --contrib-3: rgba(74, 222, 128, 0.8);
+    --contrib-4: #4ade80;
+    
+    /* Shadows */
+    --text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================
+   BASE STYLES
+   ========================================== */
+
+body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow: hidden;
+    user-select: none;
+}
+
+/* ==========================================
+   BACKGROUND LAYERS
+   ========================================== */
+
+.background-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('dsa-wallpaper.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -2;
+}
+
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+}
+
+/* ==========================================
+   WALLPAPER LAYOUT
+   ========================================== */
+
+.wallpaper {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 24px 40px 100px 40px;
+    gap: 20px;
+}
+
+/* ==========================================
+   GLASS CARD BASE
+   ========================================== */
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    box-shadow: 
+        var(--card-shadow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 0 20px var(--glass-glow);
+    position: relative;
+}
+
+/* ==========================================
+   HEADER
+   ========================================== */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 28px;
+    flex-shrink: 0;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.date-label {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    text-shadow: var(--text-shadow);
+}
+
+.date-value {
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--text-primary);
+    text-shadow: var(--text-shadow);
+}
+
+.header-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.week-badge {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.1);
+    padding: 14px 32px;
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    text-shadow: var(--text-shadow);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.time {
+    font-size: 40px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: var(--text-primary);
+    text-shadow: var(--text-shadow);
+}
+
+.weekly-progress {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.progress-text {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-shadow: var(--text-shadow);
+}
+
+.progress-ring {
+    width: 54px;
+    height: 54px;
+}
+
+.progress-ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.progress-ring-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.15);
+    stroke-width: 3;
+}
+
+.progress-ring-fill {
+    fill: none;
+    stroke: var(--accent-green);
+    stroke-width: 3;
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.5s ease;
+}
+
+/* ==========================================
+   MAIN CONTENT LAYOUT
+   ========================================== */
+
+.main-content {
+    flex: 1;
+    display: flex;
+    gap: 24px;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* ==========================================
+   TASKS SECTION (LEFT - 2 COLUMNS)
+   ========================================== */
+
+.tasks-section {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    min-width: 0;
+}
+
+.task-column {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 20px;
+}
+
+.column-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 14px;
+    flex-shrink: 0;
+}
+
+.column-title {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    text-shadow: var(--text-shadow);
+}
+
+.task-count {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.1);
+    padding: 6px 16px;
+    border-radius: 14px;
+}
+
+/* ==========================================
+   TASK LIST (DRAG-SCROLL)
+   ========================================== */
+
+.task-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow: hidden;
+    cursor: grab;
+    padding-right: 10px;
+}
+
+.task-list.dragging {
+    cursor: grabbing;
+}
+
+.task-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.task-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.task-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+/* ==========================================
+   TASK CARDS
+   ========================================== */
+
+.task-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.task-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+}
+
+.task-card.carryover {
+    border-left: 3px solid var(--accent-orange);
+}
+
+/* Checkbox */
+.task-checkbox {
+    width: 28px;
+    height: 28px;
+    border: 2.5px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.task-checkbox.checked {
+    background: var(--accent-green);
+    border-color: var(--accent-green);
+}
+
+.task-checkbox.checked::after {
+    content: '';
+    width: 9px;
+    height: 15px;
+    border: solid white;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg) translateY(-1px);
+}
+
+/* Task Title */
+.task-title {
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--text-primary);
+    line-height: 1.4;
+    text-shadow: var(--text-shadow);
+    flex: 1;
+}
+
+.task-card.completed .task-title {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+/* Completed column card style */
+#done-list .task-card {
+    opacity: 0.7;
+}
+
+#done-list .task-title {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+/* ==========================================
+   SIDEBAR (RIGHT - GITHUB + LEETCODE)
+   ========================================== */
+
+.sidebar {
+    width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.stats-card {
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.stats-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.stats-icon {
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.stats-title {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    text-shadow: var(--text-shadow);
+}
+
+.stats-username {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-left: auto;
+    text-shadow: var(--text-shadow);
+}
+
+/* ==========================================
+   CONTRIBUTION GRID (UNIFIED GREEN)
+   ========================================== */
+
+.contribution-grid {
+    display: flex;
+    gap: 3px;
+    overflow: hidden;
+    justify-content: flex-start;
+}
+
+.contribution-week {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex-shrink: 0;
+}
+
+.contribution-day {
+    width: 14px;
+    height: 14px;
+    min-width: 14px;
+    min-height: 14px;
+    border-radius: 3px;
+    background: var(--contrib-0);
+    transition: background 0.2s ease;
+    flex-shrink: 0;
+}
+
+.contribution-day.level-1 { background: var(--contrib-1); }
+.contribution-day.level-2 { background: var(--contrib-2); }
+.contribution-day.level-3 { background: var(--contrib-3); }
+.contribution-day.level-4 { background: var(--contrib-4); }
+
+/* ==========================================
+   STATS FOOTER
+   ========================================== */
+
+.stats-footer {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.stat-value {
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-shadow: var(--text-shadow);
+}
+
+.stat-item.easy .stat-value { color: var(--easy); }
+.stat-item.medium .stat-value { color: var(--medium); }
+.stat-item.hard .stat-value { color: var(--hard); }
+
+.stat-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-shadow: var(--text-shadow);
+}
+
+/* ==========================================
+   BOTTOM BAR (Progress + Timer + Deadlines)
+   ========================================== */
+
+.bottom-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    flex-shrink: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.bottom-section {
+    padding: 22px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bottom-section:last-child {
+    border-right: none;
+}
+
+.bottom-section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bottom-section-icon {
+    font-size: 20px;
+}
+
+.bottom-section-title {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    text-shadow: var(--text-shadow);
+}
+
+/* Progress Section */
+.progress-section {
+    flex-direction: column;
+}
+
+.progress-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-green), #22d3ee);
+    border-radius: 7px;
+    transition: width 0.5s ease;
+}
+
+.progress-stats {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-shadow: var(--text-shadow);
+    white-space: nowrap;
+}
+
+.quote-text {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--text-muted);
+    text-shadow: var(--text-shadow);
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Timer Section */
+.timer-section {
+    align-items: center;
+    justify-content: center;
+}
+
+.timer-display {
+    font-size: 48px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    color: var(--text-primary);
+    text-shadow: var(--text-shadow);
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-controls {
+    display: flex;
+    gap: 12px;
+}
+
+.timer-btn {
+    padding: 10px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+}
+
+.timer-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.timer-btn.primary {
+    background: var(--accent-green);
+    border-color: var(--accent-green);
+    color: #000;
+}
+
+.timer-btn.primary:hover {
+    background: #5eead4;
+    border-color: #5eead4;
+}
+
+.timer-btn.danger {
+    background: var(--accent-red);
+    border-color: var(--accent-red);
+}
+
+.timer-btn.danger:hover {
+    background: #ef4444;
+}
+
+/* Deadlines Section */
+.deadlines-section {
+    overflow: hidden;
+}
+
+.deadline-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: hidden;
+}
+
+.deadline-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 17px;
+}
+
+.deadline-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    flex-shrink: 0;
+}
+
+.deadline-item.overdue .deadline-dot {
+    background: var(--accent-orange);
+}
+
+.deadline-title {
+    flex: 1;
+    color: var(--text-primary);
+    text-shadow: var(--text-shadow);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.deadline-date {
+    font-size: 14px;
+    color: var(--text-muted);
+    text-shadow: var(--text-shadow);
+    white-space: nowrap;
+}
+
+/* ==========================================
+   ANIMATIONS
+   ========================================== */
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(8px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+.task-card {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.loading {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes timerPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.timer-display.running {
+    animation: timerPulse 1s ease-in-out infinite;
+}
+
+/* ==========================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================== */
+
+@media (max-width: 1600px) {
+    .sidebar {
+        width: 300px;
+    }
+    
+    .contribution-day {
+        width: 10px;
+        height: 10px;
+        min-width: 10px;
+        min-height: 10px;
+    }
+}
+
+@media (max-width: 1400px) {
+    .tasks-section {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .sidebar {
+        width: 280px;
+    }
+}
+
+@media (max-height: 900px) {
+    .wallpaper {
+        padding: 20px 32px 90px 32px;
+        gap: 16px;
+    }
+    
+    .header {
+        padding: 14px 22px;
+    }
+    
+    .stats-card {
+        padding: 18px 20px;
+        gap: 12px;
+    }
+    
+    .bottom-section {
+        padding: 18px 24px;
+    }
+    
+    .timer-display {
+        font-size: 40px;
+    }
+}

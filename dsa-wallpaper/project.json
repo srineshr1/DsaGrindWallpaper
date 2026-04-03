@@ -1,0 +1,21 @@
+{
+    "file": "index.html",
+    "general": {
+        "properties": {
+            "schemecolor": {
+                "order": 0,
+                "text": "Scheme Color",
+                "type": "color",
+                "value": "0.13 0.69 0.37"
+            }
+        }
+    },
+    "title": "DSA Grind Tracker",
+    "type": "web",
+    "version": 1,
+    "visibility": "private",
+    "contentrating": "Everyone",
+    "description": "Interactive DSA learning tracker with GitHub and LeetCode integration. Track your daily problems, maintain streaks, and visualize your progress.",
+    "tags": ["Productivity", "Minimal", "Dark", "Coding", "DSA"],
+    "preview": "preview.jpg"
+}
