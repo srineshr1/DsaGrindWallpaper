@@ -162,6 +162,18 @@ function initDragScroll() {
 // ==========================================
 
 async function loadProgress() {
+    const hasLocalData = loadFromLocalStorage();
+    
+    if (hasLocalData) {
+        console.log('Loaded progress from localStorage');
+        carryForwardTasks();
+        updateTopicDisplay();
+        renderTasks();
+        updateWeeklyProgress();
+        renderDeadlines();
+        return;
+    }
+    
     try {
         const response = await fetch(CONFIG.PROGRESS_FILE);
         const data = await response.json();
@@ -172,10 +184,8 @@ async function loadProgress() {
         state.currentTopic = data.currentTopic || 'Arrays';
         state.weeklyGoals = data.weeklyGoals || { problemsTarget: 20, problemsSolved: 0 };
         
-        // Run carry-forward check
+        saveToLocalStorage();
         carryForwardTasks();
-        
-        // Update UI
         updateTopicDisplay();
         renderTasks();
         updateWeeklyProgress();
@@ -539,19 +549,52 @@ function saveToLocalStorage() {
         references: state.references,
         currentWeek: state.currentWeek,
         currentTopic: state.currentTopic,
-        weeklyGoals: state.weeklyGoals
+        weeklyGoals: state.weeklyGoals,
+        savedAt: new Date().toISOString()
     }));
 }
 
 function loadFromLocalStorage() {
     const saved = localStorage.getItem('dsa-progress');
     if (saved) {
-        const data = JSON.parse(saved);
-        state.tasks = data.tasks || state.tasks;
-        state.references = data.references || state.references;
-        state.currentWeek = data.currentWeek || state.currentWeek;
-        state.currentTopic = data.currentTopic || state.currentTopic;
-        state.weeklyGoals = data.weeklyGoals || state.weeklyGoals;
+        try {
+            const data = JSON.parse(saved);
+            state.tasks = data.tasks || state.tasks;
+            state.references = data.references || state.references;
+            state.currentWeek = data.currentWeek || state.currentWeek;
+            state.currentTopic = data.currentTopic || state.currentTopic;
+            state.weeklyGoals = data.weeklyGoals || state.weeklyGoals;
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+    return false;
+}
+
+function downloadProgress() {
+    const data = {
+        currentWeek: state.currentWeek,
+        currentTopic: state.currentTopic,
+        weeklyGoals: state.weeklyGoals,
+        references: state.references,
+        tasks: state.tasks
+    };
+    
+    const blob = new Blob([JSON.stringify(data, null, 4)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'progress.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    console.log('Progress downloaded!');
+}
+
+function initSaveButton() {
+    const saveBtn = document.getElementById('save-progress');
+    if (saveBtn) {
+        saveBtn.addEventListener('click', downloadProgress);
     }
 }
 
@@ -898,6 +941,7 @@ async function init() {
     initDragScroll();
     initTimer();
     initQuotes();
+    initSaveButton();
     
     // Fetch API data
     fetchGitHubData();
